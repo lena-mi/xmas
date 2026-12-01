@@ -1,0 +1,127 @@
+@font-face {
+  font-family: "Maison des Pastel Script";
+  src: url("/fonts/maison-des-pastel.otf") format("opentype");
+  font-display: swap;
+}
+
+:root {
+  --font-script: "Maison des Pastel Script", "Brush Script MT", cursive;
+  --font-serif: "IM FELL English", Georgia, serif;
+  --font-mono: "Special Elite", "Courier New", monospace;
+
+  --ink: #4D4930;
+  --red: #C53123;
+  font-size: 1em;
+}
+
+body{
+  background-color: #E8E6DD;
+  color: var(--ink);
+}
+
+body h3{
+  color: var(--red);
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+input{
+  background-color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+form{
+  max-width: 35%;
+}
+
+textarea{
+  background-color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-serif);
+  font-style: italic;
+  width: 100%;
+}
+
+/* Layer 1: Reusable typeface classes (no size or tilt baked in) */
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.title{
+  font-family: var(--font-script);
+  font-size: 5rem;
+  width: 60%;
+  color: var(--red);
+}
+
+.uppercase{
+  text-transform: uppercase;
+}
+
+.small-caps{
+  font-variant-caps: small-caps;
+}
+
+.italic{
+  font-style: italic;
+}
+
+.undertitle{
+  font-family: var(--font-mono);
+  font-size: 0.65em;
+  line-height: 0.5;
+}
+
+.large{
+  font-size: 1.6em;
+}
+
+#menu{
+  width:400px;
+  background: #FFFEF7;
+  padding: 2em;
+  padding-top: 1.5em;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.2em;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+
+  position: absolute;
+  top: 10rem; /* move up or down from the top edge */
+  right: 0rem; /* distance from the right edge */
+  transform: rotate(15deg);
+}
+
+#menu h4 {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+#menu p {
+  margin-top: 0;
+}
+.menu-row{
+  display: flex;
+  justify-content: space-between;
+}
+
+.menu-row > p:last-child {
+  line-height: 0.95;
+  text-align: right;
+}
+
+
+#event-data{
+  font-family: var(--font-mono);
+}
