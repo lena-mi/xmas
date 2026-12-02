@@ -14,6 +14,10 @@
       href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap"
       rel="stylesheet"
     />
+
+    <link href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">
+
+    
   </head>
   <body>
     <div id="app"></div>
@@ -22,6 +26,8 @@
           <h1 class="title">Annual Xmas Gathering</h1>
           <p id="event-data">24.12 eve at Burgemeisterstr. 30, 12103</p>
         </header>
+
+
         <aside id="menu">
           <h2 class="font-script large">Menu</h2>
           <div class="menu-row">
@@ -43,26 +49,125 @@
             </p>
             <p>
               <span>Blown-out PIE</span><br />
-              <span class="undertitle">– chef’s stapleh</span>
+              <span class="undertitle">– chef’s staple</span>
             </p>
           </div>  
           <h4><span class="font-script large">D</span><span class="small-caps">esserT</span></h4>
           <div class="menu-row">
             <p class="small-caps">Armenian Baklava</p>
-            <p><span class=" small-caps">Sour Cherry Crumble</span></br><span class="undertitle much-more">and so much more!!</span></p>
+            <p><span class=" small-caps">Sour Cherry Crumble</span><br /><span class="undertitle much-more">and so much more!!</span></p>
           </div>
         </aside>
+
         <section id="guestbook-form">
           <h3>GUESTBOOK</h3>
+          <!-- This is the message wall -->
+          <div id="notes-wall"></div>
           <form>
-            <textarea id="message-input" placeholder="Leave a message..." required></textarea>
+            <textarea id="message-input" name="message" placeholder="Leave a message..." required></textarea>
             <div class="form-row">
-              <input type="text" placeholder="Name" required/>
+              <input name="name" type="text" placeholder="Name" required/>
               <button type="submit">Send</button>
             </div>
           </form>
         </section>
       </main>
     <script type="module" src="/src/main.js"></script>
+
+    <!-- This is the form connector script -->
+    <script>
+      const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyhKEM_af8ae-3ppeE_FeDWnH42yuRVnmuLjglbOj-u6dyMCBM2hRRslhcQxfTTCbyzCQ/exec';
+
+      const form = document.querySelector('form');
+      const notesWall = document.querySelector('#notes-wall');
+
+      function formatNoteDate(timestamp) {
+        if (!timestamp) return '';
+        const date = new Date(timestamp);
+        if (Number.isNaN(date.getTime())) return '';
+
+        // Example: "24 Dec 2026" (change options if you prefer another format)
+        return date.toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+      function renderNotes(notes) {
+        if (!notesWall) return;
+        notesWall.innerHTML = '';
+
+        for (const note of notes) {
+          const card = document.createElement('article');
+          card.className = 'note-card';
+
+          const msgEl = document.createElement('p');
+          msgEl.className = 'note-message';
+          msgEl.textContent = note.message;
+
+          const authorEl = document.createElement('span');
+          authorEl.className = 'note-author';
+          authorEl.textContent = `${note.name+", "}`;
+
+          const dateEl = document.createElement('time');
+          dateEl.className = 'note-date';
+          dateEl.textContent = formatNoteDate(note.timestamp);
+
+          card.append(msgEl, authorEl, dateEl);
+          notesWall.appendChild(card);
+        }
+      }
+
+      async function loadNotes() {
+        try {
+          const res = await fetch(SCRIPT_URL);
+          const data = await res.json();
+          renderNotes(data.notes || []);
+        } catch (err) {
+          console.error('Could not load notes:', err);
+        }
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(form);
+        const name = String(formData.get('name') || '').trim();
+        const message = String(formData.get('message') || '').trim();
+        if (!name || !message) return;
+
+        const button = form.querySelector('button[type="submit"]');
+        if (button) button.disabled = true;
+
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name, message })
+          });
+
+          const result = await res.json();
+          if (result.ok) {
+            form.reset();
+            await loadNotes();
+          }
+        } catch (err) {
+          console.error('Could not send note:', err);
+        } finally {
+          if (button) button.disabled = false;
+        }
+      });
+
+      loadNotes();
+    </script>
+
+
+
+
+
+
+
+
   </body>
 </html>

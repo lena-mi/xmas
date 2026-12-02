@@ -20,7 +20,7 @@
 }
 
 body{
-  background-color: #E8E6DD;
+  background-color: #C0BEB1;
   color: var(--ink);
   font-weight: 200;
   overflow-x: clip;
@@ -76,7 +76,7 @@ form{
   border: 1px solid #d5d0b4;
   border-radius: inherit;
   color: inherit;
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.5);
   box-shadow: 0px 8px 16px -8px #857F5850;
   width: fit-content;
   padding: 0.375rem 0.5rem;
@@ -185,4 +185,30 @@ textarea::placeholder {
 
 #event-data{
   font-family: var(--font-mono);
+}
+
+
+#notes-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;          /* distance between each message */
+  margin-top: 24px;   /* distance from section above */
+  margin-bottom: 24px;/* distance from section below */
+}
+
+.note-card {
+  padding: 0 0;
+}
+
+.note-card p {
+  color: #4d4930;
+  margin: 0 0 0.3rem 0;
+}
+
+.note-card .note-author {
+  color: #4d493080; 
+}
+
+.note-card .note-date {
+  color: #4D493099; 
 }
