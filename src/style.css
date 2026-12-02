@@ -245,7 +245,7 @@ header {
   font-family: var(--font-serif);
   font-size: 1.2em;
 
-  background-image: url('src/assets/paper-texture.webp'); /* update path to your file */
+  background-image: url('./assets/paper-texture.webp');
   background-size: cover;          /* scales texture to fill the entire menu block */
   background-position: center;     /* centers the texture inside the box */
   background-repeat: no-repeat;
