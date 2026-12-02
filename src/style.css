@@ -312,7 +312,7 @@ header {
 #notes-wall {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-height: 0;
   overflow-y: auto;
   direction: rtl;
