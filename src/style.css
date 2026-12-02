@@ -172,7 +172,11 @@ textarea::placeholder {
 }
 
 header {
-  max-width: 60%;
+  z-index: 2;
+  width: 75%;
+  max-width: 75%;
+  min-width: 0;
+  box-sizing: border-box;
   flex-shrink: 0; /* keeps title + event details at their natural height */
 }
 
@@ -191,7 +195,6 @@ header {
   margin: 4rem 0 0 -2rem;
 
   position: relative;
-  z-index: 2;
 }
 
 .title span{
@@ -199,18 +202,22 @@ header {
 }
 
 .event-details {
+  width: 58%;
+  min-width: 0;
   text-align: right;
-  max-width: inherit;
   font-family: var(--font-mono);
+  overflow-wrap: anywhere;
 }
 
 .event-details p{
   margin: 1rem 0 0.5rem 0;
+  background-color: #C0BEB1;
 }
 
 .event-details .calendar-link {
   display: inline-block;
   font-family: var(--font-serif);
+  background-color: #C0BEB1;
 }
 
 .uppercase{
@@ -312,7 +319,7 @@ header {
 #notes-wall {
   display: flex;
   flex-direction: column;
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   direction: rtl;
@@ -357,4 +364,105 @@ header {
 .note-card .note-date {
   color: #4D493099; 
   font-family: var(--font-serif);
+}
+
+@media (max-width: 700px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .page {
+    height: auto;
+    min-height: 100dvh;
+    padding: 1.25rem 1rem 2rem;
+    gap: 1.5rem;
+    overflow: visible;
+  }
+
+  header {
+    width: 100%;
+    max-width: none;
+  }
+
+  .title {
+    width: auto;
+    margin: 0;
+    font-size: clamp(3rem, 12vw, 4.5rem);
+  }
+
+  .event-details {
+    display: block;
+    text-align: left;
+  }
+
+  #vytynanka {
+    top: -2rem;
+    right: -5rem;
+    width: 90%;
+    margin: 0 auto;
+    transform: none;
+  }
+
+  #xmas-card {
+    display: none;
+  }
+
+  #menu {
+    position: static;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 3rem;
+    font-size: 1rem;
+    transform: none;
+  }
+
+  .menu-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .menu-row > * {
+    flex: 1 1 10%;
+    width: 80%;
+  }
+
+  .menu-row p{
+    text-align: center;
+  }
+
+
+  .guestbook-block {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  body h3 {
+    margin: 0 0 0.5rem;
+    padding: 0;
+  }
+
+  .guestbook {
+    width: 100%;
+    max-width: none;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  #notes-wall {
+    flex: 0 0 auto;
+    overflow: visible;
+    direction: ltr;
+  }
+
+  .note-card {
+    margin-left: 0;
+  }
+
+  form {
+    padding-left: 0;
+  }
 }
