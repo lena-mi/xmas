@@ -45,6 +45,7 @@
         </header>
 
         <img src="src/assets/vytynanka.webp" alt="" aria-hidden="true" id="vytynanka" />
+        <img src="src/assets/xmas-card.webp" alt="" aria-hidden="true" id="xmas-card" />
         <aside id="menu">
           <h2 class="font-script large">Menu</h2>
           <div class="menu-row">
@@ -76,17 +77,19 @@
           </div>
         </aside>
 
-        <section id="guestbook-form">
+        <section>
           <h3>GUESTBOOK</h3>
           <!-- This is the message wall -->
-          <div id="notes-wall"></div>
-          <form>
-            <textarea id="message-input" name="message" placeholder="Leave a message..." required></textarea>
-            <div class="form-row">
-              <input name="name" type="text" placeholder="Name" required/>
-              <button type="submit">Send</button>
-            </div>
-          </form>
+          <div class="guestbook">
+            <div id="notes-wall"></div>
+            <form>
+              <textarea id="message-input" name="message" placeholder="Leave a message..." required></textarea>
+              <div class="form-row">
+                <input name="name" type="text" placeholder="Name" required/>
+                <button type="submit">Send</button>
+              </div>
+            </form>
+          </div>
         </section>
       </main>
     <script type="module" src="/src/main.js"></script>
